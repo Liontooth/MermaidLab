@@ -1,0 +1,661 @@
+= Introduction =
+
+This gallery documents the combined visualization repertoire of Mermaid and our scientific extensions to SimpleMermaid. It provides reusable examples for the study of agency, evolution, homeostasis and cognitive architecture. All numerical values, allocations and proposed mechanisms are illustrative, not empirical findings. The title of this page is 2026-12-11 SimpleMermaid visualization repertoire.
+
+= Related content =
+
+:* [[2026-12-10 SimpleMermaid diagram extensions]]
+:* [[2026-12-11 SimpleMermaid interactive diagram tests]]
+
+= Version and verification status =
+
+As of December 11, 2026, our installation uses SimpleMermaid 0.1.5 with scientific-v0.2.0 (commit 58b836e; documentation HEAD f6723bf). The ordinary renderer imports Mermaid from the floating @11 CDN URL. The exact resolved minor release has not yet been recorded. Mermaid's website identifies 12.4.1 as stable and 13.0.0-beta.5 as the first v13 beta, dated December 4.
+
+Flowchart, mindmap and all five custom examples below have precedent in the successful regression tests on Cortona and Mahakea. The remaining examples are documentation-based test candidates, not locally verified renderings. A failure in a newer or optional diagram does not establish a defect in the scientific extension. Record browser, resolved library version and outcome for each test. The examples are grouped by expected compatibility rather than asserting that every current upstream feature is installed.
+
+= Ordinary Mermaid: baseline gallery =
+
+== Flowchart ==
+
+A feedback loop for navigating a viable region. Locally tested family.
+
+<mermaid>
+flowchart LR
+  X[Current state] --> S[Perception]
+  S --> E[Evaluate deviation]
+  E --> U[Regulatory action]
+  U --> Y[Changed state]
+  Y --> S
+</mermaid>
+
+== Sequence diagram ==
+
+Temporal coordination of automatic and deliberative control.
+
+<mermaid>
+sequenceDiagram
+  participant B as Body
+  participant A as Automatic regulation
+  participant C as Conscious focus
+  B->>A: Detect deviation
+  A->>B: Compensate
+  A->>C: Signal unresolved deviation
+  C->>B: Select intervention
+  B-->>C: Updated feedback
+</mermaid>
+
+== State diagram ==
+
+A discrete approximation to continuous homeostatic dynamics.
+
+<mermaid>
+stateDiagram-v2
+  [*] --> Viable
+  Viable --> Strained: Disturbance
+  Strained --> Viable: Compensation
+  Strained --> Crisis: Capacity exceeded
+  Crisis --> Recovery: Support
+  Recovery --> Viable: Stabilization
+</mermaid>
+
+== Mindmap ==
+
+A hierarchical decomposition of agency. Locally tested family.
+
+<mermaid>
+mindmap
+  root((Agency))
+    Regulation
+      Metabolism
+      Movement
+    Cognition
+      Attention
+      Planning
+    Social life
+      Cooperation
+      Communication
+</mermaid>
+
+== Timeline ==
+
+Selected approximate milestones; dates are broad and do not imply a single linear origin.
+
+<mermaid>
+timeline
+  title Selected evolutionary milestones
+  7 million years ago : Early hominin diversification
+  3 million years ago : Australopith diversity
+  300 thousand years ago : Early Homo sapiens fossils
+  12 thousand years ago : Early Holocene transitions
+</mermaid>
+
+== Gantt chart ==
+
+A hypothetical research schedule for reconstructing narrative trajectories.
+
+<mermaid>
+gantt
+  title Research workflow
+  dateFormat YYYY-MM-DD
+  section Theory
+  Define dimensions :a, 2027-01-04, 7d
+  Specify constraints :b, after a, 7d
+  section Modeling
+  Implement model :c, after a, 14d
+  Compare trajectories :d, after c, 7d
+</mermaid>
+
+== Entity relationship diagram ==
+
+An ontology for storing state observations and interventions.
+
+<mermaid>
+erDiagram
+  AGENT ||--o{ OBSERVATION : produces
+  OBSERVATION ||--|{ VALUE : contains
+  DIMENSION ||--o{ VALUE : defines
+  AGENT ||--o{ INTERVENTION : performs
+</mermaid>
+
+== Class diagram ==
+
+An abstract architecture for a state-space model.
+
+<mermaid>
+classDiagram
+  class Agent
+  class StateVector
+  class Regulator
+  class Environment
+  Agent *-- StateVector
+  Agent *-- Regulator
+  Regulator --> StateVector : changes
+  Environment --> StateVector : perturbs
+</mermaid>
+
+== Sankey diagram ==
+
+Illustrative energy allocation; quantities sum to 100.
+
+<mermaid>
+sankey-beta
+Intake,Maintenance,50
+Intake,Movement,30
+Intake,Storage,20
+Maintenance,Heat,50
+Movement,Heat,30
+</mermaid>
+
+== XY chart ==
+
+Effective dimensionality 2/(1+c^2), sampled at equally spaced coupling values.
+
+<mermaid>
+xychart-beta
+  title "Regulatory coupling and effective dimension"
+  x-axis "Coupling" [0, 0.2, 0.4, 0.6, 0.8, 1]
+  y-axis "Effective dimension" 1 --> 2
+  line [2, 1.923, 1.724, 1.471, 1.220, 1]
+</mermaid>
+
+== Pie chart ==
+
+Hypothetical allocation of a finite energy budget.
+
+<mermaid>
+pie showData
+title Illustrative allocation of metabolic resources
+"Maintenance":50
+"Movement":25
+"Cognition":15
+"Recovery":10
+</mermaid>
+
+== Quadrant chart ==
+
+A two-dimensional projection of possible actions, illustrating feasibility versus benefit.
+
+<mermaid>
+quadrantChart
+  title Action selection
+  x-axis Low feasibility --> High feasibility
+  y-axis Low benefit --> High benefit
+  quadrant-1 Prioritize
+  quadrant-2 Develop capacity
+  quadrant-3 Defer
+  quadrant-4 Routine
+  Rest: [0.9, 0.8]
+  Explore: [0.4, 0.8]
+  Persist: [0.7, 0.3]
+</mermaid>
+
+== User journey ==
+
+Illustrative subjective ratings across a regulatory episode (1 to 5).
+
+<mermaid>
+journey
+  title Recovery from disturbance
+  section Disruption
+    Detect strain: 2: Agent
+    Seek support: 3: Agent
+  section Recovery
+    Rest: 4: Agent
+    Resume exploration: 5: Agent
+</mermaid>
+
+== Git graph ==
+
+Branching hypotheses and subsequent synthesis; a metaphor, not a phylogeny.
+
+<mermaid>
+gitGraph
+  commit id: "Shared model"
+  branch ecological
+  checkout ecological
+  commit id: "Ecological constraints"
+  checkout main
+  commit id: "Social constraints"
+  merge ecological id: "Integrated model"
+</mermaid>
+
+== Block diagram ==
+
+Functional components of a cognitive architecture.
+
+<mermaid>
+block-beta
+  columns 3
+  Sensors StateEstimate Regulators
+  Sensors --> StateEstimate
+  StateEstimate --> Regulators
+</mermaid>
+
+== Requirement diagram ==
+
+A testable constraint for a simulation model.
+
+<mermaid>
+requirementDiagram
+  requirement viability {
+    id: 1
+    text: "Maintain state within viable bounds"
+    risk: high
+    verifymethod: test
+  }
+  element regulator {
+    type: simulation
+  }
+  regulator - satisfies -> viability
+</mermaid>
+
+== Architecture diagram ==
+
+Information exchange among components; built-in icons.
+
+<mermaid>
+architecture-beta
+  group cognitive(cloud)[Cognitive system]
+  service memory(database)[Memory] in cognitive
+  service controller(server)[Controller] in cognitive
+  service sensors(server)[Sensors]
+  sensors:R -- L:controller
+  memory:R -- L:controller
+</mermaid>
+
+== C4 context diagram ==
+
+The organism situated in its environmental and social context.
+
+<mermaid>
+C4Context
+  title Agent in context
+  Person(agent, "Agent", "Embodied individual")
+  System_Ext(env, "Environment", "Resources and disturbances")
+  System_Ext(group, "Social group", "Coordination and support")
+  Rel(agent, env, "Acts on and perceives")
+  Rel(agent, group, "Cooperates with")
+</mermaid>
+
+== Kanban diagram ==
+
+Research activities organized by status.
+
+<mermaid>
+kanban
+  todo[Questions]
+    t1[Define viable region]
+  doing[Modeling]
+    t2[Estimate control geometry]
+  done[Completed]
+    t3[Specify state dimensions]
+</mermaid>
+
+== Packet diagram ==
+
+A hypothetical fixed-width signal encoding, not a claim about neural coding.
+
+<mermaid>
+packet-beta
+  0-3: "Signal type"
+  4-11: "Magnitude"
+  12-15: "Urgency"
+</mermaid>
+
+== Native Mermaid radar ==
+
+Available upstream from 11.6.0. The radar-beta keyword is distinct from our custom radar syntax.
+
+<mermaid>
+radar-beta
+  title Regulatory states
+  axis w["Wisdom"], p["Power"], h["Health"], r["Restraint"]
+  curve a["Baseline"]{0.9, 0.8, 0.9, 0.7}
+  curve b["Disruption"]{0.5, 0.7, 0.3, 0.4}
+  min 0
+  max 1
+</mermaid>
+
+== Treemap ==
+
+Hierarchical allocation of a hypothetical energy budget.
+
+<mermaid>
+treemap-beta
+  "Maintenance"
+    "Metabolism": 35
+    "Repair": 15
+  "Activity"
+    "Movement": 30
+    "Exploration": 20
+</mermaid>
+
+== Venn diagram ==
+
+Joint constraints on feasible action (upstream 11.12.3+). Areas are not quantitative.
+
+<mermaid>
+venn-beta
+  title Viable actions
+  set Feasible
+  set Beneficial
+  set Sustainable
+  union Feasible,Beneficial,Sustainable["Viable action"]
+</mermaid>
+
+== Ishikawa diagram ==
+
+Candidate contributors to reduced regulatory capacity (11.12.3+).
+
+<mermaid>
+ishikawa-beta
+  Reduced regulatory capacity
+  Physiological
+    Fatigue
+    Injury
+  Cognitive
+    Divided attention
+    Uncertainty
+  Social
+    Conflict
+    Reduced support
+</mermaid>
+
+== Wardley map ==
+
+An analogy for dependence and capability maturity, not biological time (11.14.0+).
+
+<mermaid>
+wardley-beta
+  title Maturity of regulatory skills
+  anchor Agency [0.95, 0.5]
+  component Planning [0.75, 0.3]
+  component Walking [0.5, 0.85]
+  Agency -> Planning
+  Agency -> Walking
+  evolve Planning 0.6
+</mermaid>
+
+== Tree view ==
+
+A nested taxonomy of regulatory processes (11.14.0+).
+
+<mermaid>
+treeView-beta
+  Regulation
+    Automatic
+      Metabolic
+      Postural
+    Deliberative
+      Planning
+      Intervention
+</mermaid>
+
+== Event modeling ==
+
+Events and interventions in a regulatory episode (11.15.0+).
+
+<mermaid>
+eventmodeling
+  tf 01 evt DeviationDetected
+  tf 02 cmd SelectIntervention
+  tf 03 evt InterventionExecuted
+  tf 04 evt StateUpdated
+</mermaid>
+
+== Cynefin diagram ==
+
+Different epistemic conditions call for different regulatory strategies (11.16.0+).
+
+<mermaid>
+cynefin-beta
+title Modes of homeostatic regulation
+complex
+"Exploratory adaptation"
+complicated
+"Deliberative analysis"
+clear
+"Automatic regulation"
+chaotic
+"Emergency stabilization"
+confusion
+"Unclassified disturbance"
+complex-->complicated:"Pattern identified"
+complicated-->clear:"Skill acquired"
+chaotic-->complex:"Stabilized"
+</mermaid>
+
+== Railroad diagram ==
+
+A simple formal grammar of a regulatory episode (11.16.0+).
+
+<mermaid>
+railroad-beta
+title Grammar of a regulatory episode
+episode=sequence(terminal("Perception"),terminal("Evaluation"),choice(terminal("Automatic response"),terminal("Deliberative action")),terminal("Feedback"));
+</mermaid>
+
+== Info diagram ==
+
+Diagnostic: displays the Mermaid engine version where supported.
+
+<mermaid>
+info
+</mermaid>
+
+= Custom scientific renderers: verified families =
+
+== Equal-circle radial ==
+
+Equivalent formal status of capacities in a conceptual repertoire.
+
+<mermaid>
+radial
+  palette mesopotamian
+  root "Human potential"
+  "Enki" "Wisdom and intelligence"
+  "Inanna" "Power and ambition"
+  "Utu" "Justice"
+  "Nanshe" "Compassion"
+</mermaid>
+
+== Static radar ==
+
+A sequence of illustrative narrative configurations.
+
+<mermaid>
+radar
+  title "Enki: homeostatic trajectories"
+  axes "Wisdom" "Power" "Health" "Attachment" "Restraint" "Generativity"
+  series "Initial" 0.95 0.90 0.90 0.70 0.85 0.90
+  series "Disruption" 0.25 0.65 0.30 0.40 0.18 0.75
+  series "Recovery" 0.80 0.70 0.85 0.90 0.70 0.85
+</mermaid>
+
+== Interactive radar ==
+
+Drag the final series, capture a reference, reset and export.
+
+<mermaid>
+radar
+  interactive true
+  title "Navigating homeostatic hyperspace"
+  axes "Wisdom" "Power" "Health" "Attachment" "Restraint" "Generativity"
+  series "Baseline" 0.95 0.90 0.90 0.70 0.85 0.90
+  series "Current" 0.80 0.70 0.85 0.90 0.70 0.85
+  reference "Disruption" 0.25 0.65 0.30 0.40 0.18 0.75
+</mermaid>
+
+== Static regulatory ellipse ==
+
+Two unit regulatory vectors with coupling 0.8.
+
+<mermaid>
+ellipsoid
+  title "Coupling at 0.8"
+  dimensions 2
+  model coupling
+  coupling 0.8
+  show rank
+  show singular-values
+  show effective-dimension
+</mermaid>
+
+== Interactive regulatory ellipse ==
+
+Explore loss of independent regulatory directions as coupling approaches one.
+
+<mermaid>
+ellipsoid
+  title "Regulatory coupling"
+  dimensions 2
+  model coupling
+  coupling 0.00
+  interactive true
+  show rank
+  show singular-values
+  show effective-dimension
+</mermaid>
+
+= Newer and optional Mermaid examples =
+
+These blocks are deliberately displayed as source, to avoid rendering errors on the current installation. Copy the contents into a mermaid tag on an experimental wiki after installing the appropriate engine.
+
+== Use case diagram ==
+
+Mermaid 12.0+: interactions between agents and regulatory functions.
+
+<syntaxhighlight lang="text">
+usecase-beta
+  direction LR
+  actor Agent("Agent")
+  systemBoundary "Regulatory system"
+    Sense("Sense deviation")
+    Act("Select action")
+  end
+  Agent --> Sense
+  Agent --> Act
+</syntaxhighlight>
+
+== Agentflow ==
+
+Mermaid 12.0+ beta syntax. A descriptive agent architecture; SimpleMermaid does not execute workflows.
+
+<syntaxhighlight lang="text">
+agentflow-beta LR
+  sense["Estimate state"]@{ shape: task }
+  choose["Select action"]@{ shape: task }
+  act["Act"]@{ shape: action }
+  sense --> choose --> act
+</syntaxhighlight>
+
+== Swimlanes ==
+
+Newer upstream syntax; verify exact minimum version before enabling. Parallel regulatory responsibilities.
+
+<syntaxhighlight lang="text">
+swimlane-beta LR
+  subgraph Automatic
+    A[Detect strain]
+    B[Compensate]
+  end
+  subgraph Deliberative
+    C[Evaluate residual]
+    D[Select intervention]
+  end
+  A --> B --> C --> D
+</syntaxhighlight>
+
+== Grid layout ==
+
+Mermaid 12.3+. Layout feature rather than a separate diagram family; a two-dimensional binary state-space graph.
+
+<syntaxhighlight lang="text">
+---
+config:
+  layout: grid
+---
+flowchart TB
+  A["(0,0)"]@{ row: 2, column: 1 }
+  B["(1,0)"]@{ row: 2, column: 2 }
+  C["(0,1)"]@{ row: 1, column: 1 }
+  D["(1,1)"]@{ row: 1, column: 2 }
+  A --- B
+  A --- C
+  B --- D
+  C --- D
+</syntaxhighlight>
+
+== JSON and YAML ==
+
+The v13 beta lists a JSON/YAML renderer. These are experimental source candidates for structured model parameters; verify the exact syntax against the pinned beta.
+
+<syntaxhighlight lang="text">
+json-beta
+{"state":{"health":0.8,"restraint":0.7},"coupling":0.4}
+</syntaxhighlight>
+
+== ZenUML ==
+
+Requires separately registered external renderer in v11/v12; not ported to v13 beta.
+
+<syntaxhighlight lang="text">
+zenuml
+  Body->Controller: Deviation
+  Controller->Body: Compensation
+</syntaxhighlight>
+
+= Assessment of newer Mermaid engines =
+
+The installed loader dynamically imports mermaid@11/dist/mermaid.esm.min.mjs, selects the default export, initializes with startOnLoad false and securityLevel strict, and calls render(id, source). It inserts the returned SVG, calls bindFunctions if present, and manages sizing, themes and fullscreen. The newer engines document the same basic render interface. Therefore v12 is a plausible upgrade and v13 is a plausible experimental target, but neither has been verified in our integration. The script-tag example on the upstream homepage is not the correct integration mechanism for this extension: automatic DOM scanning would bypass our dispatch and UI. Retain the explicit ES-module render path.
+
+Candidate pinned URLs:
+
+* https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs
+* https://cdn.jsdelivr.net/npm/mermaid@13.0.0-beta.5/dist/mermaid.esm.min.mjs
+
+Mermaid 12 targets newer browser runtimes (Safari 17.4+). The v13 beta rewrites the rendering engine, supports DOM-independent deterministic rendering and modular plugins, and changes defaults and security implementation. Optional plugins may be required for math, HTML labels, icons, ELK or callbacks. Test untrusted wiki source, resource limits, styles, sizing, and concurrent rendering as well as visual correctness. The upstream beta warning recommends against production use. A floating tag is unsuitable for reproducible experiments; retain the exact version and archive its complete dependency graph, including dynamically loaded chunks, licenses and checksums. Our local scientific renderer remains independent of the external engine. The native radar-beta and custom radar keywords must continue to route separately.
+
+= Modeling navigation in homeostatic hypercubes =
+
+Let x be an n-dimensional normalized state vector in [0,1]^n. A viable set V is a subset of this cube, possibly nonconvex. Regulation is modeled by dx/dt = f(x,u,e,t), with control u and environment e. Local control geometry is described by J = partial f / partial u. The singular values of J describe instantaneous regulatory authority under a specified control metric. Effective dimensionality can be summarized by the participation ratio (sum sigma_i^2)^2 / sum sigma_i^4 when at least one singular value is nonzero. The currently implemented ellipse is the special two-unit-vector coupling model; it does not estimate a general Jacobian or integrate trajectories.
+
+* Flowcharts and state diagrams represent causal topology and discretized transitions. A binary n-cube has 2^n vertices and n*2^(n-1) edges; a full state graph rapidly becomes unwieldy. The v12 grid layout is useful for controlled placement of low-dimensional slices, not a general n-dimensional projection engine.
+* XY charts represent sampled scalar trajectories and coupling curves; quadrant charts locate states in a two-coordinate projection. Neither provides a general continuous phase portrait with draggable states.
+* Native and custom radar plots represent coordinate profiles; their polygons are not metric-preserving projections of the cube. The custom interactive radar is useful for independent parameter exploration and comparative configurations.
+* Sankey diagrams represent conserved or explicitly balanced resource flows. Venn diagrams illustrate intersecting feasibility constraints; neither encodes arbitrary geometry of a viable region.
+* Swimlanes, sequence diagrams, architecture diagrams and agentflow describe parallel automatic regulation, communication and deliberative coordination. They do not establish physiological independence or execute a dynamical model in SimpleMermaid.
+* Cynefin and Wardley diagrams represent decision context and capability maturity, respectively; useful qualitative complements, not coordinate systems for homeostatic states.
+
+Promising custom development priorities:
+
+# A phase-plane renderer showing a viable region, vector field, nullclines and trajectories, with draggable initial state.
+# A hypercube slice/projection renderer with explicit projection axes, fixed coordinates, and a linked radar profile. Different high-dimensional states may coincide in a projection.
+# A general Jacobian renderer with independently specified control directions, singular values and a two- or three-dimensional manipulability ellipsoid.
+# An attentional simplex for finite shared control resources and competing tasks.
+# A coupled dynamical-system renderer with explicit equations, numerical integration, trajectory recording, time controls and export of parameters. Use a restricted declarative expression language rather than arbitrary executable wiki source.
+
+Mermaid 12's grid layout directly benefits the representation of discrete navigation; Mermaid 13's speed and deterministic output benefit larger galleries, reproducible rendering and batch generation. Neither eliminates the need for specialized numerical and interactive renderers. A future v13 plugin could package static scientific renderings for use outside MediaWiki, while the existing direct-manipulation layer remains independently maintained. This is an architectural option, not an implementation claim.
+
+= Verification procedure =
+
+# Open this gallery on Cortona using the installed engine. Scroll through all live blocks (rendering is lazy). Record each as pass, parse error, layout issue or unsupported.
+# Verify fullscreen, zoom, pan, copy, light/dark themes and ordinary/custom radar dispatch. Test interactive state, reset and export.
+# Record the exact resolved version using the info block if supported or CDN response metadata in browser developer tools.
+# On a separate experimental deployment or local harness, pin 12.4.1 and repeat. Activate the newer examples individually. Compare output and test browser compatibility and security.
+# Repeat with the pinned v13 beta only in isolation; retain the production version. Mirror to Mahakea only after stable acceptance.
+
+= Documentation =
+
+* [https://mermaid.js.org/ Mermaid official site]
+* [https://mermaid.js.org/intro/ Mermaid diagram documentation]
+* [https://mermaid.js.org/syntax/all-examples.html Upstream example gallery]
+* [https://mermaid.js.org/intro/v13-alpha.html Mermaid v13 beta and package list]
+* [https://mermaid.js.org/v13/ v12/v13 comparisons]
+* [https://mermaid.js.org/syntax/grid-layout.html Grid layout]
+* [https://mermaid.js.org/config/usage Mermaid API and browser requirements]
+* [https://mermaid.js.org/syntax/zenuml.html ZenUML external integration]
+* [https://github.com/jmnote/SimpleMermaid SimpleMermaid upstream repository]
+* Local repository: SCIENTIFIC-DIAGRAMS.md and SCIENTIFIC-CAPABILITIES.md.
+
+[[Category:Tech]]
